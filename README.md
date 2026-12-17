@@ -22,12 +22,12 @@ AI 에이전트와 Python 백엔드를 개발하는 홍윤지입니다. 다양�
 
 | 프로젝트 | 맡은 일 | 주요 코드 |
 |---|---|---|
-| [Moneta · 웹소설 편집 에이전트](https://github.com/haha9430/novelbright) | 4인 팀에서 캐릭터 정보·관계 관리와 JSON 저장 구현. 원고 설정 오류 검토 에이전트 공동 개발 및 EC2 배포 | [캐릭터 저장소](https://github.com/haha9430/novelbright/tree/525b9a551fd168f18af0d8b55800494ee8d0cf1a/app/common/characters) · [구현 커밋](https://github.com/haha9430/novelbright/commit/525b9a551fd168f18af0d8b55800494ee8d0cf1a) |
+| [Moneta · 웹소설 편집 에이전트](https://github.com/haha9430/novelbright) | 4인 팀에서 Solar가 해석한 인물 편집 명령의 검증·실행과 캐릭터 저장소 구현. 설정 오류 검토 에이전트 공동 개발 및 EC2 배포 | [명령 처리](https://github.com/haha9430/novelbright/blob/525b9a551fd168f18af0d8b55800494ee8d0cf1a/app/service/characters/ingest_character.py#L137) · [구현 커밋](https://github.com/haha9430/novelbright/commit/525b9a551fd168f18af0d8b55800494ee8d0cf1a) |
 | [Mediger · 당뇨 관리 앱](https://github.com/yunji6533/Mediger/tree/yunng/frontend/patient) | 환자용 혈당 기록·시간대별 추이·알림 화면 개발. API 연결은 [팀 통합 브랜치](https://github.com/yunji6533/Mediger/blob/frontend_patient_connect/frontend/patient/app/page.tsx#L72)에서 확인 가능 | [혈당 기록](https://github.com/yunji6533/Mediger/blob/yunng/frontend/patient/app/page.tsx#L408) · [추이](https://github.com/yunji6533/Mediger/blob/yunng/frontend/patient/app/page.tsx#L486) · [알림](https://github.com/yunji6533/Mediger/blob/yunng/frontend/patient/app/page.tsx#L637) |
 
-### Moneta에서 인물 설정을 검토하는 과정
+### Moneta에서 인물 설정을 바꾸고 검토하는 과정
 
-작가가 등록한 인물 설정과 새 회차의 서술이 어긋나는 지점을 찾는 도구입니다.
+“지우의 직업을 기자로 바꿔 줘”라는 요청을 예로 들면, 제가 구현한 [초기 버전](https://github.com/haha9430/novelbright/blob/525b9a551fd168f18af0d8b55800494ee8d0cf1a/app/service/characters/ingest_character.py#L211)은 Solar 응답에서 작업 유형과 대상, 수정할 필드를 분리합니다. [명령 검증과 실행](https://github.com/haha9430/novelbright/blob/525b9a551fd168f18af0d8b55800494ee8d0cf1a/app/service/characters/ingest_character.py#L151) 단계에서 등록·수정·삭제만 허용하고, 수정할 인물을 찾지 못하거나 변경할 필드가 비면 저장을 중단합니다.
 
-- **직접 구현** · [캐릭터 저장소](https://github.com/haha9430/novelbright/blob/525b9a551fd168f18af0d8b55800494ee8d0cf1a/app/common/characters/repo.py)에서 중복 ID를 검사하고 인물 간 관계를 추가·삭제합니다. [저장할 때](https://github.com/haha9430/novelbright/blob/525b9a551fd168f18af0d8b55800494ee8d0cf1a/app/common/characters/storage.py#L22)는 JSON을 임시 파일에 먼저 쓴 뒤 기존 파일을 교체합니다.
+- **저장 처리** · [캐릭터 저장소](https://github.com/haha9430/novelbright/blob/525b9a551fd168f18af0d8b55800494ee8d0cf1a/app/common/characters/repo.py)에서 중복 ID를 검사하고 인물 간 관계를 추가·삭제합니다. [저장할 때](https://github.com/haha9430/novelbright/blob/525b9a551fd168f18af0d8b55800494ee8d0cf1a/app/common/characters/storage.py#L22)는 JSON을 임시 파일에 먼저 쓴 뒤 기존 파일을 교체합니다.
 - **팀 구현** · [검토 파이프라인](https://github.com/haha9430/novelbright/blob/d0a1a6afe4a55a6b3d4e98c625f3926e31769425/app/service/story_keeper_agent/pipeline.py#L105)이 회차에서 사실을 추출해 인물 설정과 이전 줄거리에 대조합니다. [일관성 검사](https://github.com/haha9430/novelbright/blob/d0a1a6afe4a55a6b3d4e98c625f3926e31769425/app/service/story_keeper_agent/rules/check_consistency.py)에서는 뒤 문장에서 해소된 의문을 걸러내고 같은 문장에 대한 지적을 합칩니다.
