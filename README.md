@@ -1,13 +1,13 @@
-# YUNNG · AI & Backend Developer
+# YUNNG · AI Agent & Backend
 
-음성·이미지·점검 기록을 해석하는 AI 서비스와 Python 백엔드를 개발합니다.
+음성 설문, 이미지 판독, 점검 기록 검색을 Python 백엔드와 사용자 화면에 연결합니다.
 
 **Python · FastAPI · PostgreSQL · pgvector · Socket.IO · React**
 
 ## 더픽트 기업부설연구소 · AI 개발 인턴
 2026.09 – 2026.12
 
-팀 프로젝트에서 직접 설계하고 구현한 기능을 정리했습니다. 각 저장소에는 담당 코드와 독립 실행을 위한 테스트를 담았습니다.
+인턴으로 참여한 팀 프로젝트에서 담당한 코드를 정리했습니다. 아래 링크에서 구현과 테스트를 볼 수 있습니다.
 
 | 프로젝트 | 맡은 일 | 주요 코드 |
 |---|---|---|
@@ -18,8 +18,7 @@
 
 ## 팀 프로젝트
 
-[**Mediger**](https://github.com/yunji6533/Mediger/tree/yunng/frontend/patient) · 환자용 웹 화면에서 혈당 기록 입력, 시간대별 그래프, 알림 기능을 구현했습니다. [담당 코드 이력](https://github.com/yunji6533/Mediger/commits/yunng/frontend/patient/app/page.tsx)
-
-## 교육
-
-강원대학교 컴퓨터공학 전공 · KNU 언리얼엔진 부트캠프 · Upstage 생성형 AI 부트캠프 · AWS AI 부트캠프
+| 프로젝트 | 맡은 일 | 주요 코드 |
+|---|---|---|
+| [Moneta · 웹소설 편집 에이전트](https://github.com/haha9430/novelbright) | 캐릭터 정보를 저장하는 공통 DB와 입력 처리 구현, 원고 설정 오류 검토 에이전트 공동 개발 및 EC2 배포 | [캐릭터 저장소](https://github.com/haha9430/novelbright/tree/525b9a551fd168f18af0d8b55800494ee8d0cf1a/app/common/characters) · [구현 커밋](https://github.com/haha9430/novelbright/commit/525b9a551fd168f18af0d8b55800494ee8d0cf1a) |
+| [Mediger · 당뇨 관리 앱](https://github.com/yunji6533/Mediger/tree/yunng/frontend/patient) | 환자용 혈당 기록·시간대별 추이·알림 화면 개발, 팀의 진단 보조 API 연동 | [혈당 기록](https://github.com/yunji6533/Mediger/blob/yunng/frontend/patient/app/page.tsx#L408) · [추이](https://github.com/yunji6533/Mediger/blob/yunng/frontend/patient/app/page.tsx#L486) · [알림](https://github.com/yunji6533/Mediger/blob/yunng/frontend/patient/app/page.tsx#L637) |
