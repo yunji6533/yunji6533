@@ -6,7 +6,7 @@ AI 에이전트와 Python 백엔드를 개발하는 홍윤지입니다. 다양�
 
 **Python · FastAPI · PostgreSQL · pgvector · Socket.IO · React**
 
-## 더픽트 기업부설연구소 · AI 개발 인턴
+## 더픽트 기업부설연구팀 · AI 개발 인턴
 2026.09 – 2026.12
 
 팀에서 제가 구현한 모듈을 가상 입력으로 실행할 수 있게 정리했습니다.
